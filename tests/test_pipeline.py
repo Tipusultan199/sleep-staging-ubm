@@ -56,10 +56,10 @@ def test_real_data_runs_wait_for_the_download(fast_config):
     root.mkdir(parents=True, exist_ok=True)
     (root / LOCK_NAME).write_text("process 1 on ml01, started 2026-12-11 20:00\n")
     with pytest.raises(RuntimeError, match="has not finished .*ml01"):
-        Context(fast_config, 1).primary
+        _ = Context(fast_config, 1).primary
     (root / LOCK_NAME).unlink()
     with pytest.raises(FileNotFoundError, match="HMC nights"):
-        Context(fast_config, 1).primary
+        _ = Context(fast_config, 1).primary
 
 
 def test_synthetic_files_parse_like_the_real_ones(fast_config):
