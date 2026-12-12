@@ -1,0 +1,8 @@
+# Store every text file with LF line endings in the repository.
+* text=auto
+# Shell and Slurm scripts must keep Unix line endings to run on the cluster.
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.png binary

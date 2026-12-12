@@ -1,0 +1,36 @@
+# Synthetic recordings in the HMC and Sleep-EDF file formats and a stand-in encoder with the
+# Universal Brain Model's interface: checks every stage in about a minute, no download.
+name: smoke
+seed: 42
+n_jobs: -1
+output_dir: results
+
+data:
+  source: synthetic
+  root: data
+  synthetic: {n_nights: 10, epochs_per_night: 90, sfreq: 128.0, seed: 0}
+
+ubm:
+  backend: stub
+  batch_size: 128
+
+cv:
+  n_splits: 3
+  logistic_C: [0.1, 1.0]
+  pca_components: 16
+  hgb_max_iter: 60
+  n_bootstrap: 100
+
+models: [bp_lr, ubm_lr, bp_seq, ubm_seq, bp_psg_seq, ubm_psg_seq, yasa]
+
+label_efficiency:
+  sizes: [1, 2, 4]
+  repeats: 2
+
+robustness:
+  n_nights: 4
+
+external:
+  source: synthetic
+  n_splits: 3
+  synthetic: {n_nights: 8, epochs_per_night: 80, sfreq: 100.0, seed: 1}

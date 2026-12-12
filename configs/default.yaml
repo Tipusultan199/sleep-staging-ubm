@@ -1,0 +1,59 @@
+# The full study: all HMC nights (v1.1), the "base" Universal Brain Model, 5-fold CV over
+# participants, YASA reference, label efficiency, electrode faults on 40 nights and external
+# validation on the 153 Sleep-EDF sleep-cassette nights (linear probes, sequence models and
+# learning curves there too).
+name: default
+seed: 42
+n_jobs: -1
+output_dir: results
+
+data:
+  source: hmc
+  root: data
+  max_nights: null
+
+ubm:
+  backend: universal_brain
+  model: base
+  device: auto          # a GPU if PyTorch sees one, otherwise all allocated CPUs
+  windows_per_epoch: 4  # 8-s windows at 0, 7.3, 14.7 and 22 s of each 30-s epoch
+  batch_size: 256
+
+features:
+  per_night_norm: true
+  context: 2            # sequence models see 2 epochs before and after
+
+cv:
+  n_splits: 5
+  inner_holdout: 0.2
+  logistic_C: [0.01, 0.1, 1.0]
+  pca_components: 128
+  hgb_max_iter: 300
+  n_bootstrap: 2000
+
+models: [bp_lr, ubm_lr, bp_seq, ubm_seq, bp_psg_seq, ubm_psg_seq, yasa]
+
+replication:            # the authors' 31 test nights: NeuralBench's split of HMC by participant
+  enabled: true
+  test_ratio: 0.2
+  valid_ratio: 0.2
+  seed: 33
+
+label_efficiency:
+  sizes: [1, 2, 5, 10, 20, 50]
+  repeats: 3
+  models: [bp_seq, ubm_seq]
+
+robustness:
+  n_nights: 40
+  faults: [flat, noise, drop]
+  noise_scale: 3.0
+  models: [bp_lr, ubm_lr, bp_seq, ubm_seq]
+
+external:               # not in the model's pretraining configuration: the clean test
+  source: sleepedf
+  max_nights: null
+  margin_min: 30
+  n_splits: 5
+  models: [bp_avg_lr, ubm_lr, bp_avg_seq, ubm_seq]
+  label_efficiency_models: [bp_avg_seq, ubm_seq]  # learning curves within Sleep-EDF

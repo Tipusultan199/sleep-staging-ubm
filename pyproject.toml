@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sleep-staging-ubm"
+version = "0.2.0"
+description = "Independent clinical validation of Meta's Universal Brain Model for EEG sleep staging (HMC, Sleep-EDF)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tipu Sultan" }]
+keywords = ["EEG", "sleep staging", "polysomnography", "foundation model", "clinical validation",
+            "machine learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "scikit-learn>=1.4,<1.14",  # 1.10 deprecates LogisticRegression(C=...), 1.14 removes it
+  "matplotlib>=3.8",
+  "joblib>=1.3",
+  "threadpoolctl>=3.1",
+  "pyyaml>=6.0",
+  "mne>=1.7",
+  "edfio>=0.4",
+  "xlrd>=2.0",
+]
+
+[project.optional-dependencies]
+# The foundation model itself (Python >= 3.12; brings PyTorch).
+ubm = ["universal-brain>=0.1.1"]
+# The YASA reference sleep stager.
+yasa = ["yasa>=0.6.5"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+sleep-ubm = "sleep_ubm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]

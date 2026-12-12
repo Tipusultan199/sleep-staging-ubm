@@ -1,0 +1,149 @@
+{
+  "timings_s": {
+    "embed": 0.2,
+    "features": 2.3,
+    "yasa": 0.6,
+    "benchmark": 1132.0,
+    "replication": 181.4,
+    "label_efficiency": 368.8,
+    "robustness": 25.4,
+    "external": 818.0,
+    "report": 2.8
+  },
+  "config": {
+    "name": "default",
+    "seed": 42,
+    "n_jobs": -1,
+    "output_dir": "results",
+    "data": {
+      "source": "hmc",
+      "root": "data",
+      "max_nights": null,
+      "synthetic": {
+        "n_nights": 12,
+        "epochs_per_night": 120,
+        "sfreq": 128.0,
+        "seed": 0
+      }
+    },
+    "ubm": {
+      "enabled": true,
+      "backend": "universal_brain",
+      "model": "base",
+      "revision": null,
+      "device": "auto",
+      "sfreq": 200.0,
+      "window_sec": 8.0,
+      "windows_per_epoch": 4,
+      "batch_size": 256,
+      "processor_chunk": 2048
+    },
+    "features": {
+      "sfreq": 100.0,
+      "per_night_norm": true,
+      "context": 2
+    },
+    "cv": {
+      "n_splits": 5,
+      "inner_holdout": 0.2,
+      "logistic_C": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "pca_components": 128,
+      "hgb_max_iter": 300,
+      "n_bootstrap": 2000
+    },
+    "models": [
+      "bp_lr",
+      "ubm_lr",
+      "bp_seq",
+      "ubm_seq",
+      "bp_psg_seq",
+      "ubm_psg_seq",
+      "yasa"
+    ],
+    "yasa": {
+      "enabled": true
+    },
+    "replication": {
+      "enabled": true,
+      "test_ratio": 0.2,
+      "valid_ratio": 0.2,
+      "seed": 33
+    },
+    "label_efficiency": {
+      "enabled": true,
+      "sizes": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "repeats": 3,
+      "models": [
+        "bp_seq",
+        "ubm_seq"
+      ]
+    },
+    "robustness": {
+      "enabled": true,
+      "n_nights": 40,
+      "faults": [
+        "flat",
+        "noise",
+        "drop"
+      ],
+      "noise_scale": 3.0,
+      "models": [
+        "bp_lr",
+        "ubm_lr",
+        "bp_seq",
+        "ubm_seq"
+      ]
+    },
+    "external": {
+      "enabled": true,
+      "source": "sleepedf",
+      "max_nights": null,
+      "margin_min": 30.0,
+      "n_splits": 5,
+      "models": [
+        "bp_avg_lr",
+        "ubm_lr",
+        "bp_avg_seq",
+        "ubm_seq"
+      ],
+      "label_efficiency_models": [
+        "bp_avg_seq",
+        "ubm_seq"
+      ],
+      "synthetic": {
+        "n_nights": 8,
+        "epochs_per_night": 100,
+        "sfreq": 100.0,
+        "seed": 1
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.0",
+    "platform": "Linux x86_64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "mne": "1.13.2",
+    "edfio": "0.4.18",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "torch": "2.15.0",
+    "universal-brain": "0.1.1",
+    "yasa": "0.8.1",
+    "lightgbm": "4.7.0"
+  }
+}

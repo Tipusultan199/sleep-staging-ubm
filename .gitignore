@@ -1,0 +1,33 @@
+# Environment and caches
+.venv/
+venv/
+.hf_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Data (downloaded or synthetic) and cluster logs: never committed
+data/
+logs/
+*.fif
+*.edf
+
+# Run outputs: keep the full study's report, figures and tables; drop per-epoch predictions,
+# fitted models and run logs, and the smoke and quick test runs
+results/*/raw/
+results/smoke/
+results/quick/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives used to move code and results to and from the cluster
+*.zip
+*.tar.gz

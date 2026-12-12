@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the HMC and Sleep-EDF datasets and the Universal Brain Model (see the README)."
+title: "sleep-staging-ubm: an independent clinical validation of a brain foundation model (Universal Brain Model) for EEG sleep staging"
+authors:
+  - family-names: Sultan
+    given-names: Tipu
+version: 0.2.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/Tipusultan199/sleep-staging-ubm"
+keywords:
+  - EEG
+  - sleep staging
+  - polysomnography
+  - foundation model
+  - clinical validation
+references:
+  - type: database
+    title: "Haaglanden Medisch Centrum sleep staging database (version 1.1)"
+    authors:
+      - family-names: Alvarez-Estevez
+        given-names: Diego
+      - family-names: Rijsman
+        given-names: Roselyne
+    doi: "10.13026/t79q-fr32"
+    publisher:
+      name: PhysioNet
+  - type: article
+    title: "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG"
+    authors:
+      - family-names: Kemp
+        given-names: Bob
+    journal: IEEE Transactions on Biomedical Engineering
+    volume: 47
+    start: 1185
+    end: 1194
+    year: 2000

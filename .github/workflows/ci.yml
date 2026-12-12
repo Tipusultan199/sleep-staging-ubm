@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.13: the version used on the cluster; 3.10: the oldest supported (no UBM needed for
+        # the tests and the smoke run, which use a stand-in encoder).
+        python-version: ["3.13", "3.10"]
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          sleep-ubm info
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit and end-to-end tests (synthetic recordings)
+        run: pytest
+
+      - name: Smoke run of every stage (synthetic data, no download)
+        run: sleep-ubm run --config configs/smoke.yaml
+
+      - name: Upload smoke-run report
+        if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-results
+          path: results/smoke/
+          retention-days: 14
