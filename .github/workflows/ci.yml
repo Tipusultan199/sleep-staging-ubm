@@ -16,9 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.13: the version used on the cluster; 3.10: the oldest supported (no UBM needed for
-        # the tests and the smoke run, which use a stand-in encoder).
-        python-version: ["3.13", "3.10"]
+        # 3.13: the version used on the cluster; 3.12: the oldest the Universal Brain Model
+        # supports. The tests and the smoke run use a stand-in encoder, so no UBM is needed.
+        python-version: ["3.13", "3.12"]
     env:
       MPLBACKEND: Agg
       OMP_NUM_THREADS: "1"

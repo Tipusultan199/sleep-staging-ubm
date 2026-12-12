@@ -7,7 +7,7 @@ name = "sleep-staging-ubm"
 version = "0.2.0"
 description = "Independent clinical validation of Meta's Universal Brain Model for EEG sleep staging (HMC, Sleep-EDF)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Tipu Sultan" }]

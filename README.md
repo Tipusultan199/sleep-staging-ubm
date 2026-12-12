@@ -161,8 +161,7 @@ Full details, including what the design does not do, are in [docs/METHODS.md](do
 
 ## Run it
 
-Python ≥ 3.12 is needed for the UBM. The synthetic smoke test also runs on Python 3.10 without
-it.
+Python ≥ 3.12 is needed, as for the UBM itself.
 
 ```bash
 pip install -e ".[ubm,dev]"                       # add ,yasa for the YASA reference
